@@ -1,0 +1,513 @@
+/* ============================================================
+   Best Choice Lending Corp — Estilo orgánico cálido
+   Design tokens + reset + utilidades
+   ============================================================ */
+
+/* ---- Fuentes (Fontsource variable) ---- */
+:root {
+  --font-serif: 'Fraunces Variable', 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3 Variable', 'Helvetica Neue', 'Arial', sans-serif;
+
+  /* ---- Paleta orgánica cálida ---- */
+  --sand: #e6d9c0;        /* arena cálida — fondo principal */
+  --sand-deep: #dccbb0;   /* arena más profunda */
+  --sand-light: #efe6d6;  /* arena clara */
+  --sage: #8fa68e;        /* verde salvia */
+  --sage-deep: #6f8770;   /* salvia profunda */
+  --sage-soft: #b9c7b6;   /* salvia suave */
+  --cream: #faf6ee;       /* blanco roto — superficies */
+  --cream-warm: #f5eee2;  /* crema cálida */
+  --terracotta: #c97b5f;  /* terracota — acento primario */
+  --terracotta-deep: #ad6349; /* terracota profunda */
+  --rose: #d4a5a5;        /* rosa crepuscular — acento secundario */
+  --rose-deep: #b98080;
+  --ink: #2e2a26;         /* tinta cálida — texto principal */
+  --ink-soft: #5c544b;    /* texto suave */
+  --ink-mute: #8a8073;    /* texto tenue */
+  --line: #d9ccb5;        /* bordes cálidos */
+  --line-soft: #e3d8c4;
+  --white: #ffffff;
+
+  /* ---- Sombras suaves ---- */
+  --shadow-sm: 0 1px 2px rgba(74, 60, 40, 0.06), 0 2px 8px rgba(74, 60, 40, 0.05);
+  --shadow-md: 0 4px 12px rgba(74, 60, 40, 0.08), 0 12px 28px rgba(74, 60, 40, 0.07);
+  --shadow-lg: 0 8px 24px rgba(74, 60, 40, 0.1), 0 24px 48px rgba(74, 60, 40, 0.09);
+
+  /* ---- Radios ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- Espaciado (escala) ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-narrow: 880px;
+
+  /* ---- Tipografía ---- */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-loose: 1.85;
+
+  /* ---- Transiciones ---- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.28s;
+
+  /* ---- Textura de papel/lino (ruido sutil SVG) ---- */
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   Reset moderno
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 380;
+  line-height: var(--leading-loose);
+  color: var(--ink);
+  background-color: var(--sand);
+  /* Textura de papel sutil sobre la arena */
+  background-image: var(--paper-texture);
+  background-size: 220px 220px;
+  background-blend-mode: multiply;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 380;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-optical-sizing: auto;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-variation-settings: 'opsz' 100, 'SOFT' 40;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-variation-settings: 'opsz' 72, 'SOFT' 30;
+}
+
+p {
+  line-height: var(--leading-loose);
+}
+
+:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Utilidades de layout
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.container-narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, var(--space-3xl));
+}
+
+.section-sm {
+  padding-block: clamp(2.5rem, 5vw, var(--space-2xl));
+}
+
+/* Onda superior orgánica (separador entre secciones) */
+.flow-up {
+  position: relative;
+}
+
+/* ============================================================
+   Eyebrow / kicker
+   ============================================================ */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 520;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: var(--terracotta);
+  display: inline-block;
+}
+
+.eyebrow.centered {
+  justify-content: center;
+}
+
+.eyebrow.centered::after {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: var(--terracotta);
+  display: inline-block;
+}
+
+/* ============================================================
+   Botones
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-weight: 540;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  padding: 0.9rem 1.7rem;
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur) var(--ease-soft),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+  will-change: transform;
+  border: 1.5px solid transparent;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: var(--cream);
+  box-shadow: 0 6px 18px rgba(201, 123, 95, 0.32);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-deep);
+  box-shadow: 0 10px 26px rgba(173, 99, 73, 0.38);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--sage-deep);
+  border-color: var(--sage);
+}
+
+.btn-secondary:hover {
+  background: var(--sage);
+  color: var(--cream);
+}
+
+.btn-ghost {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta-deep);
+}
+
+.btn-lg {
+  padding: 1.05rem 2rem;
+  font-size: 1.05rem;
+}
+
+/* ============================================================
+   Tarjetas
+   ============================================================ */
+.card {
+  background: var(--cream);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease-soft),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--sage-soft);
+}
+
+/* ============================================================
+   Formularios
+   ============================================================ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 540;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.field .req {
+  color: var(--terracotta);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background: var(--cream-warm);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-mute);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  background: var(--cream);
+  box-shadow: 0 0 0 4px rgba(201, 123, 95, 0.14);
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+/* ============================================================
+   Badges / píldoras
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 540;
+  letter-spacing: 0.03em;
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+}
+
+.badge-warm {
+  background: rgba(212, 165, 165, 0.35);
+  color: var(--rose-deep);
+}
+
+.badge-terra {
+  background: rgba(201, 123, 95, 0.16);
+  color: var(--terracotta-deep);
+}
+
+/* ============================================================
+   Listas con marcas orgánicas
+   ============================================================ */
+.list-organic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.list-organic li {
+  position: relative;
+  padding-left: 1.8rem;
+  color: var(--ink-soft);
+  line-height: var(--leading-normal);
+}
+
+.list-organic li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--terracotta);
+  box-shadow: 0 0 0 4px rgba(201, 123, 95, 0.16);
+}
+
+/* ============================================================
+   Divisor orgánico (hoja)
+   ============================================================ */
+.organic-divider {
+  display: block;
+  width: 100%;
+  height: 40px;
+  color: var(--cream);
+}
+
+/* ============================================================
+   Texto
+   ============================================================ */
+.lead {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: var(--leading-loose);
+  color: var(--ink-soft);
+  font-weight: 360;
+}
+
+.muted {
+  color: var(--ink-mute);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ============================================================
+   Animaciones de entrada
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s var(--ease-soft),
+      transform 0.7s var(--ease-soft);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Accesibilidad
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius-md);
+  transition: top var(--dur) var(--ease);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

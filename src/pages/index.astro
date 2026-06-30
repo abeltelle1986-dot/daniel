@@ -1,0 +1,723 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CalculatorTabs from '../components/CalculatorTabs.tsx';
+import PreApprovalForm from '../components/PreApprovalForm.tsx';
+import { homeSolutions } from '../data/services';
+import { site } from '../data/site';
+import { link as toUrl } from '../utils/link';
+
+const whyChoose = [
+  {
+    icon: 'lenders',
+    title: 'Multiple Lender Access',
+    text: "We partner with dozens of lenders to find you the best rates and terms for your unique situation. More options mean better deals.",
+  },
+  {
+    icon: 'team',
+    title: 'Expert Team',
+    text: 'Our experienced mortgage professionals have helped thousands of Floridians secure their dream homes with personalized guidance.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Quick Approvals',
+    text: "We streamline the mortgage process to get you approved faster. Our efficient system means you can close on your home sooner.",
+  },
+  {
+    icon: 'calculator',
+    title: 'Interactive Calculators',
+    text: 'Use our free mortgage calculators to estimate payments, see how much you qualify for, and explore different loan scenarios.',
+  },
+  {
+    icon: 'trending',
+    title: 'Daily Rate Updates',
+    text: "Stay informed with our daily interest rate updates. Know exactly what rates are available when you're ready to commit.",
+  },
+  {
+    icon: 'globe',
+    title: 'Bilingual Services',
+    text: 'We proudly serve our clients in English and Spanish. Hablamos español para ayudarle mejor con su hipoteca.',
+  },
+];
+
+const heroImg = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80';
+const whyImg = 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80';
+const preappImg = 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1100&q=80';
+const ctaImg = 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80';
+---
+
+<BaseLayout
+  title="Best Choice Lending Corp"
+  description="Get your dream home approved without the hassle. We work with multiple lenders to find you the best mortgage rates and terms across Florida."
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src={heroImg} alt="" loading="eager" />
+      <div class="hero-tint"></div>
+    </div>
+    <div class="container hero-inner">
+      <span class="eyebrow">Serving Florida Homebuyers Since Day One</span>
+      <h1 class="hero-title">
+        Get Your Dream Home<br />Approved Without the Hassle
+      </h1>
+      <p class="hero-lead">
+        We work with multiple lenders to find you the best mortgage rates and
+        terms. Our experienced team handles the heavy lifting so you can focus
+        on finding your perfect home.
+      </p>
+      <div class="hero-actions">
+        <a href={toUrl('/calculators')} class="btn btn-primary btn-lg">Calculate Your Rate</a>
+        <a href={toUrl('/contact')} class="btn btn-secondary btn-lg">Get Pre-Approved Today</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge"><Icon name="check" size={16} /> Free consultation</span>
+        <span class="badge"><Icon name="check" size={16} /> No obligation</span>
+        <span class="badge"><Icon name="check" size={16} /> Quick approval</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAT ============ -->
+  <section class="stat-band">
+    <div class="container stat-inner">
+      <div class="stat-figure">$500M+</div>
+      <div class="stat-label">Loans Processed</div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE ============ -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Why Choose Best Choice?"
+        title="We're not just another mortgage broker. We're your partner in making homeownership a reality across Florida."
+      />
+      <div class="why-grid">
+        {
+          whyChoose.map((item) => (
+            <article class="card why-card reveal">
+              <span class="why-icon">
+                <Icon name={item.icon} size={26} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MORTGAGE SOLUTIONS ============ -->
+  <section class="section solutions-section">
+    <div class="container solutions-inner">
+      <div class="solutions-media reveal">
+        <img src={whyImg} alt="Modern Florida home" loading="lazy" />
+        <div class="solutions-badge">
+          <span class="badge-num">100%</span>
+          <span class="badge-text">Dedicated</span>
+        </div>
+      </div>
+      <div class="solutions-content">
+        <SectionHeading
+          eyebrow="Our Commitment"
+          title="Residential Mortgage Solutions Across Florida"
+          lead="Based in Miami, we serve homebuyers throughout Florida with comprehensive residential mortgage services. Whether you're a first-time buyer or refinancing, we have the expertise and lender relationships to make it happen."
+        />
+        <ul class="solutions-list">
+          {
+            homeSolutions.map((item) => (
+              <li class="solution-item">
+                <a href={toUrl(item.href)}>
+                  <div class="solution-text">
+                    <h4>{item.title}</h4>
+                    <p>{item.description}</p>
+                  </div>
+                  <span class="solution-arrow"><Icon name="arrow" size={20} /></span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={toUrl('/services')} class="btn btn-secondary">Explore All Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="section calc-section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Financial Tools"
+        title="Interactive Mortgage Calculators"
+        lead="Get instant estimates to help you plan your home financing. These calculators provide approximate figures for informational purposes only."
+        align="center"
+      />
+      <div class="calc-shell reveal">
+        <CalculatorTabs client:load />
+      </div>
+      <p class="calc-disclaimer">
+        <strong>Important Disclaimer:</strong> These calculators provide
+        estimates for informational and educational purposes only. They are not
+        offers to lend or guarantees of loan approval. Actual loan terms, rates,
+        payments, and approval amounts will vary based on credit history,
+        property details, debt-to-income ratios, loan-to-value ratios, and other
+        factors determined by the lender. Property taxes, insurance costs, and
+        HOA fees are estimates and may differ from actual amounts. For accurate
+        quotes and personalized loan options, please contact Best Choice Lending
+        Corp directly. All loans subject to credit approval and property
+        appraisal.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ PRE-APPROVAL ============ -->
+  <section class="section preapp-section">
+    <div class="container preapp-inner">
+      <div class="preapp-intro reveal">
+        <span class="eyebrow">Start Your Application</span>
+        <h2>Apply for Pre-Approval Online</h2>
+        <p class="lead">
+          Take the first step towards homeownership. Fill out our secure
+          application form and we&apos;ll get back to you within 24 hours. No
+          pressure, no obligation.
+        </p>
+        <div class="preapp-media">
+          <img src={preappImg} alt="Start your mortgage application" loading="lazy" />
+        </div>
+        <ul class="preapp-trust">
+          <li><span class="trust-icon"><Icon name="lock" size={18} /></span><div><strong>100% Secure</strong><span>Your data is encrypted and protected</span></div></li>
+          <li><span class="trust-icon"><Icon name="bolt" size={18} /></span><div><strong>Quick Response</strong><span>Hear back within 24 hours</span></div></li>
+          <li><span class="trust-icon"><Icon name="heart" size={18} /></span><div><strong>No Obligation</strong><span>Free consultation, no pressure</span></div></li>
+        </ul>
+      </div>
+      <div class="preapp-form-shell card reveal">
+        <PreApprovalForm client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section final-cta">
+    <div class="container final-cta-inner">
+      <div class="final-cta-text">
+        <SectionHeading
+          eyebrow="Ready to Get Started?"
+          title="Let our experienced team find the perfect mortgage solution for you."
+          lead="Contact us today for a free consultation and see why Florida homebuyers trust Best Choice Lending Corp."
+        />
+        <div class="cta-contact-grid">
+          <a href={site.phonePrimaryHref} class="cta-contact-item">
+            <span class="cta-contact-icon"><Icon name="phone" size={22} /></span>
+            <div>
+              <span class="cta-contact-label">Call Us</span>
+              <span class="cta-contact-value">{site.phonePrimary}</span>
+              <span class="cta-contact-value">{site.phoneSecondary}</span>
+            </div>
+          </a>
+          <a href={`mailto:${site.emailPrimary}`} class="cta-contact-item">
+            <span class="cta-contact-icon"><Icon name="mail" size={22} /></span>
+            <div>
+              <span class="cta-contact-label">Email Us</span>
+              <span class="cta-contact-value">{site.emailPrimary}</span>
+              <span class="cta-contact-value">{site.emailSecondary}</span>
+            </div>
+          </a>
+          <div class="cta-contact-item">
+            <span class="cta-contact-icon"><Icon name="location" size={22} /></span>
+            <div>
+              <span class="cta-contact-label">Visit Us</span>
+              {site.addressLines.map((line) => <span class="cta-contact-value">{line}</span>)}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="final-cta-media">
+        <img src={ctaImg} alt="Your new home awaits" loading="lazy" />
+      </div>
+    </div>
+    <div class="container">
+      <CtaBand
+        variant="terra"
+        eyebrow="Free Consultation"
+        title="Get Pre-Approved Today"
+        lead="Ready to make your homeownership dreams a reality? Reach out today and let's start your home journey."
+        primary={{ label: 'Get Pre-Approved', href: '/contact' }}
+        secondary={{ label: "View Today's Rates", href: '/rates' }}
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    min-height: clamp(38rem, 78vh, 46rem);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) sepia(0.12) brightness(0.78);
+  }
+
+  .hero-tint {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(120deg, rgba(46, 42, 38, 0.78) 0%, rgba(46, 42, 38, 0.45) 55%, rgba(201, 123, 95, 0.35) 100%),
+      linear-gradient(to top, var(--sand) 0%, transparent 30%);
+  }
+
+  .hero-inner {
+    position: relative;
+    padding-block: clamp(5rem, 12vh, 8rem);
+    color: var(--cream);
+    max-width: 46rem;
+  }
+
+  .hero .eyebrow {
+    color: var(--rose);
+  }
+
+  .hero .eyebrow::before {
+    background: var(--rose);
+  }
+
+  .hero-title {
+    color: var(--cream);
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 6vw, 4.4rem);
+    font-weight: 420;
+    line-height: 1.05;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-lead {
+    margin-top: 1.4rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    color: rgba(250, 246, 238, 0.92);
+    line-height: var(--leading-loose);
+    max-width: 38rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1.8rem;
+  }
+
+  .hero-badges .badge {
+    background: rgba(250, 246, 238, 0.14);
+    color: var(--cream);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(250, 246, 238, 0.2);
+  }
+
+  .hero-badges .badge :global(.icon) {
+    color: var(--rose);
+  }
+
+  /* ============ STAT BAND ============ */
+  .stat-band {
+    background: var(--sage-deep);
+    color: var(--cream);
+    position: relative;
+    margin-top: -1px;
+  }
+
+  .stat-inner {
+    text-align: center;
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .stat-figure {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 420;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* ============ WHY CHOOSE ============ */
+  .why-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .why-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .why-icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: rgba(143, 166, 142, 0.18);
+    color: var(--sage-deep);
+    margin-bottom: 0.4rem;
+    transition: transform var(--dur) var(--ease-soft),
+      background-color var(--dur) var(--ease);
+  }
+
+  .why-card:hover .why-icon {
+    transform: rotate(-6deg) scale(1.06);
+    background: rgba(201, 123, 95, 0.16);
+    color: var(--terracotta-deep);
+  }
+
+  .why-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .why-card p {
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+    line-height: var(--leading-normal);
+  }
+
+  /* ============ SOLUTIONS ============ */
+  .solutions-section {
+    background: var(--cream-warm);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .solutions-inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .solutions-media {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .solutions-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.9) sepia(0.06);
+  }
+
+  .solutions-badge {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: 0.9rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+  }
+
+  .badge-num {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 440;
+    color: var(--terracotta-deep);
+    line-height: 1;
+  }
+
+  .badge-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .solutions-list {
+    margin-block: clamp(1.5rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .solution-item a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0.5rem;
+    border-bottom: 1px solid var(--line-soft);
+    transition: padding-left var(--dur) var(--ease),
+      border-color var(--dur) var(--ease);
+  }
+
+  .solution-item a:hover {
+    padding-left: 1.2rem;
+    border-color: var(--terracotta);
+  }
+
+  .solution-text h4 {
+    font-family: var(--font-sans);
+    font-weight: 540;
+    font-size: 1rem;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  .solution-text p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-top: 0.1rem;
+  }
+
+  .solution-arrow {
+    color: var(--terracotta);
+    transition: transform var(--dur) var(--ease-soft);
+  }
+
+  .solution-item a:hover .solution-arrow {
+    transform: translateX(4px);
+  }
+
+  /* ============ CALC SECTION ============ */
+  .calc-section {
+    background: var(--sand-light);
+  }
+
+  .calc-shell {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  .calc-disclaimer {
+    max-width: 860px;
+    margin: 2rem auto 0;
+    font-size: 0.85rem;
+    color: var(--ink-mute);
+    line-height: var(--leading-normal);
+    padding: 1.25rem 1.5rem;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--rose);
+  }
+
+  .calc-disclaimer strong {
+    color: var(--ink-soft);
+  }
+
+  /* ============ PRE-APPROVAL ============ */
+  .preapp-section {
+    background: var(--cream);
+  }
+
+  .preapp-inner {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .preapp-intro h2 {
+    margin-top: 0.8rem;
+  }
+
+  .preapp-media {
+    margin-top: 1.5rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .preapp-media img {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    filter: saturate(0.9) sepia(0.06);
+  }
+
+  .preapp-trust {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .preapp-trust li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .trust-icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: rgba(143, 166, 142, 0.18);
+    color: var(--sage-deep);
+    flex-shrink: 0;
+  }
+
+  .preapp-trust strong {
+    display: block;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .preapp-trust span {
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+
+  .preapp-form-shell {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 6rem;
+  }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .cta-contact-grid {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .cta-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    transition: transform var(--dur) var(--ease-soft),
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  a.cta-contact-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--terracotta);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cta-contact-icon {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: rgba(201, 123, 95, 0.14);
+    color: var(--terracotta-deep);
+    flex-shrink: 0;
+  }
+
+  .cta-contact-label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.15rem;
+  }
+
+  .cta-contact-value {
+    display: block;
+    color: var(--ink);
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+
+  .final-cta-media {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .final-cta-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.9) sepia(0.06);
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 980px) {
+    .why-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .solutions-inner,
+    .preapp-inner,
+    .final-cta-inner {
+      grid-template-columns: 1fr;
+    }
+    .preapp-form-shell {
+      position: static;
+    }
+    .final-cta-media {
+      max-width: 24rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .why-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

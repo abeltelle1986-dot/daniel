@@ -1,0 +1,443 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.addressMapQuery)}&output=embed`;
+
+const interestOptions = [
+  'Home Purchase',
+  'Refinancing',
+  'Pre-Approval',
+  'Current Rates',
+  'Other',
+];
+---
+
+<BaseLayout
+  title="Contact Best Choice Lending Corp | Miami Mortgage Broker"
+  description="Have questions about mortgages? Ready to get pre-approved? Our expert team is here to help. Reach out today and let's make your homeownership dreams a reality."
+>
+  <PageHero
+    eyebrow="Get In Touch"
+    title="Let's Start Your Home Journey"
+    lead="Have questions about mortgages? Ready to get pre-approved? Our expert team is here to help. Reach out today and let's make your homeownership dreams a reality."
+  />
+
+  <!-- ============ Form + Info ============ -->
+  <section class="section">
+    <div class="container contact-inner">
+      <!-- Form -->
+      <div class="contact-form-shell card reveal">
+        <h2 class="form-title">Send Us a Message</h2>
+        <p class="form-sub">Fill out the form below and we&apos;ll get back to you within 24 hours.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="c-first">First Name <span class="req">*</span></label>
+              <input id="c-first" name="firstName" class="input" required />
+            </div>
+            <div class="field">
+              <label for="c-last">Last Name <span class="req">*</span></label>
+              <input id="c-last" name="lastName" class="input" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="c-email">Email Address <span class="req">*</span></label>
+              <input id="c-email" name="email" type="email" class="input" required />
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone Number <span class="req">*</span></label>
+              <input id="c-phone" name="phone" type="tel" class="input" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-interest">I&apos;m Interested In</label>
+            <select id="c-interest" name="interest" class="select">
+              <option value="">Select an option</option>
+              {interestOptions.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-message">Message <span class="req">*</span></label>
+            <textarea id="c-message" name="message" class="textarea" rows={5} required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg submit-btn">Send Message</button>
+        </form>
+
+        <div class="form-success" id="form-success" hidden>
+          <div class="success-icon">
+            <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="24" r="21" />
+              <path d="M15 24l6 6 12-12" />
+            </svg>
+          </div>
+          <h3>Message Sent!</h3>
+          <p>
+            Thank you for reaching out. Our team has received your message and
+            will get back to you within 24 hours.
+          </p>
+          <button type="button" class="btn btn-secondary" id="reset-form">Send Another Message</button>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <aside class="contact-info">
+        <div class="info-block reveal">
+          <span class="info-icon"><Icon name="location" size={22} /></span>
+          <div>
+            <h3 class="info-label">Office Location</h3>
+            <p class="info-text">
+              {site.addressLines.map((line) => <span>{line}</span>)}
+            </p>
+          </div>
+        </div>
+
+        <div class="info-block reveal">
+          <span class="info-icon"><Icon name="phone" size={22} /></span>
+          <div>
+            <h3 class="info-label">Phone</h3>
+            <p class="info-text">
+              <a href={site.phonePrimaryHref}>{site.phonePrimary}</a>
+              <a href={site.phoneSecondaryHref}>{site.phoneSecondary}</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-block reveal">
+          <span class="info-icon"><Icon name="mail" size={22} /></span>
+          <div>
+            <h3 class="info-label">Email</h3>
+            <p class="info-text">
+              <a href={`mailto:${site.emailPrimary}`}>{site.emailPrimary}</a>
+              <a href={`mailto:${site.emailSecondary}`}>{site.emailSecondary}</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-block reveal">
+          <span class="info-icon"><Icon name="clock" size={22} /></span>
+          <div>
+            <h3 class="info-label">Business Hours</h3>
+            <p class="info-text">
+              {site.hours.map((h) => (
+                <span class="hours-row"><span class="hours-day">{h.day}</span><span class="hours-time">{h.time}</span></span>
+              ))}
+            </p>
+          </div>
+        </div>
+
+        <div class="info-block reveal">
+          <span class="info-icon"><Icon name="globe" size={22} /></span>
+          <div>
+            <h3 class="info-label">Languages</h3>
+            <p class="info-text">
+              {site.languages.map((l) => <span>{l}</span>)}
+            </p>
+          </div>
+        </div>
+
+        <div class="info-social reveal">
+          <h3 class="info-label">Follow Us</h3>
+          <div class="social-row">
+            {
+              ['facebook', 'instagram', 'linkedin', 'x'].map((s) => (
+                <a href="#" class="social-link" aria-label={s}>
+                  <span class="social-letter">{s[0].toUpperCase()}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ Map ============ -->
+  <section class="map-section">
+    <div class="container">
+      <div class="map-head">
+        <span class="eyebrow">Visit Our Office</span>
+        <h2>We&apos;re conveniently located in Miami, Florida</h2>
+      </div>
+    </div>
+    <div class="map-embed reveal">
+      <iframe
+        src={mapSrc}
+        title="Map showing Best Choice Lending Corp office location at 8080 W Flagler St, Miami, FL 33144"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  /* ---- Form ---- */
+  .contact-form-shell {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .form-title {
+    font-size: 1.6rem;
+  }
+
+  .form-sub {
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .submit-btn {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  .form-success {
+    text-align: center;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .form-success .success-icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--sage-soft);
+    color: var(--sage-deep);
+  }
+
+  .form-success h3 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+  }
+
+  .form-success p {
+    color: var(--ink-soft);
+    max-width: 36ch;
+  }
+
+  /* ---- Info ---- */
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .info-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--dur) var(--ease),
+      transform var(--dur) var(--ease-soft);
+  }
+
+  .info-block:hover {
+    border-color: var(--sage-soft);
+    transform: translateX(3px);
+  }
+
+  .info-icon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: rgba(201, 123, 95, 0.14);
+    color: var(--terracotta-deep);
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 440;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .info-text a {
+    color: var(--ink-soft);
+    transition: color var(--dur) var(--ease);
+  }
+
+  .info-text a:hover {
+    color: var(--terracotta-deep);
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .hours-day {
+    color: var(--ink);
+    font-weight: 480;
+  }
+
+  .info-social {
+    padding: 1.25rem;
+    background: var(--sage-deep);
+    border-radius: var(--radius-lg);
+    color: var(--cream);
+  }
+
+  .info-social .info-label {
+    color: var(--cream);
+    margin-bottom: 0.85rem;
+  }
+
+  .social-row {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  .social-link {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: rgba(250, 246, 238, 0.16);
+    color: var(--cream);
+    font-weight: 540;
+    font-size: 0.9rem;
+    transition: transform var(--dur) var(--ease-soft),
+      background-color var(--dur) var(--ease);
+  }
+
+  .social-link:hover {
+    transform: translateY(-3px);
+    background: var(--terracotta);
+  }
+
+  /* ---- Map ---- */
+  .map-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .map-head {
+    text-align: center;
+    margin-bottom: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    align-items: center;
+  }
+
+  .map-head h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+
+  .map-embed {
+    width: 100%;
+    height: clamp(22rem, 45vw, 30rem);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    margin-inline: clamp(1.25rem, 4vw, 2.5rem);
+    max-width: calc(var(--container) - clamp(2.5rem, 8vw, 5rem));
+    margin-inline: auto;
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: saturate(0.85) sepia(0.08);
+  }
+
+  @media (max-width: 880px) {
+    .contact-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const success = document.getElementById('form-success');
+  const resetBtn = document.getElementById('reset-form');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const submitBtn = form.querySelector('.submit-btn') as HTMLButtonElement | null;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+    }
+    window.setTimeout(() => {
+      form.hidden = true;
+      if (success) success.hidden = false;
+      success?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 900);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (form) {
+      form.reset();
+      form.hidden = false;
+      const submitBtn = form.querySelector('.submit-btn') as HTMLButtonElement | null;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    }
+    if (success) success.hidden = true;
+  });
+</script>

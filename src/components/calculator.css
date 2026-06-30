@@ -1,0 +1,326 @@
+/* Estilos para calculadoras React (islands) */
+
+.calc-tabs {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.calc-tabs-header {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  background: var(--sand-light);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-pill);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.calc-tab {
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radius-pill);
+  font-weight: 540;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  transition: color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.calc-tab.active {
+  background: var(--terracotta);
+  color: var(--cream);
+  box-shadow: 0 3px 10px rgba(201, 123, 95, 0.3);
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.money-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.money-field label {
+  font-weight: 540;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.money-field .req {
+  color: var(--terracotta);
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  line-height: 1.4;
+}
+
+.money-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.money-input {
+  padding-left: 1.8rem;
+}
+
+.money-input-wrap .affix {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--ink-mute);
+  font-weight: 540;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.money-input-wrap .affix.suffix {
+  left: auto;
+  right: 0.85rem;
+}
+
+.money-input-wrap:has(.affix.suffix) .money-input {
+  padding-left: 1rem;
+  padding-right: 2rem;
+}
+
+/* ---- Resultado ---- */
+.calc-result {
+  background: linear-gradient(160deg, var(--sage-soft) 0%, var(--sand-light) 100%);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.result-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 540;
+}
+
+.result-total {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 420;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.result-sub {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.result-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.result-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-breakdown dt {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.result-breakdown dd {
+  font-weight: 540;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.result-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.result-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.result-summary span {
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+.result-summary strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 440;
+  color: var(--terracotta-deep);
+}
+
+/* ---- Calculadora de refinanciamiento ---- */
+.calc-section-label {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 440;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.calc-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.calc-compare > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.calc-compare span {
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+}
+
+.calc-compare strong {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 440;
+  color: var(--ink);
+}
+
+.calc-compare .savings strong {
+  color: var(--sage-deep);
+}
+
+/* ---- Tabla de amortización ---- */
+.amort-table-wrap {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  overflow: auto;
+  max-height: 360px;
+}
+
+.amort-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 480px;
+}
+
+.amort-table thead {
+  position: sticky;
+  top: 0;
+  background: var(--sand-light);
+}
+
+.amort-table th,
+.amort-table td {
+  padding: 0.6rem 0.85rem;
+  text-align: right;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.amort-table th {
+  font-weight: 540;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.amort-table th:first-child,
+.amort-table td:first-child {
+  text-align: left;
+}
+
+.amort-table tbody tr:hover {
+  background: var(--cream-warm);
+}
+
+.amort-table td.balance {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .calc-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Refinanciamiento / Amortización (mismo layout que calc-grid) ---- */
+.refinance-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .refinance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.refi-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: var(--leading-normal);
+  padding: 0.8rem 1rem;
+  background: rgba(143, 166, 142, 0.14);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--sage);
+}
+
+.generate-btn {
+  width: 100%;
+}
+
+.calc-disclaimer-amort {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  text-align: center;
+}

@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PaymentCalculator from '../components/PaymentCalculator.tsx';
+import AffordabilityCalculator from '../components/AffordabilityCalculator.tsx';
+import RefinanceCalculator from '../components/RefinanceCalculator.tsx';
+import AmortizationCalculator from '../components/AmortizationCalculator.tsx';
+
+const calcCards = [
+  { icon: 'calculator', title: 'Monthly Payment Calculator', text: 'Calculate your estimated monthly mortgage payment including principal, interest, taxes, and insurance.', anchor: 'payment' },
+  { icon: 'wallet', title: 'Affordability Calculator', text: 'Discover how much home you can afford based on your income, debts, and down payment amount.', anchor: 'affordability' },
+  { icon: 'refresh', title: 'Refinance Calculator', text: 'See if refinancing makes sense by comparing your current loan with potential new loan terms.', anchor: 'refinance' },
+  { icon: 'doc', title: 'Amortization Calculator', text: 'View a detailed breakdown of your loan payments over time, including principal and interest.', anchor: 'amortization' },
+];
+---
+
+<BaseLayout
+  title="Free Mortgage Calculators | Estimate Payments & Affordability"
+  description="Use our powerful calculators to estimate your monthly payments, determine how much home you can afford, and explore different loan scenarios. Get instant results to help plan your financial future."
+>
+  <PageHero
+    eyebrow="Financial Tools"
+    title="Mortgage Calculators"
+    lead="Use our powerful calculators to estimate your monthly payments, determine how much home you can afford, and explore different loan scenarios. Get instant results to help plan your financial future."
+  />
+
+  <!-- ============ Intro cards ============ -->
+  <section class="section calc-intro">
+    <div class="container">
+      <div class="calc-cards-grid">
+        {
+          calcCards.map((c) => (
+            <a href={`#${c.anchor}`} class="card calc-intro-card reveal">
+              <span class="calc-intro-icon"><Icon name={c.icon} size={26} /></span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <span class="calc-intro-cta">Use Calculator <Icon name="arrow" size={16} /></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Payment Calculator ============ -->
+  <section class="section calc-page-section" id="payment">
+    <div class="container calc-page-inner">
+      <div class="calc-page-head">
+        <span class="eyebrow">Calculator 1</span>
+        <h2>Monthly Payment Calculator</h2>
+        <p class="lead">
+          Calculate your estimated monthly mortgage payment including principal,
+          interest, taxes, and insurance.
+        </p>
+      </div>
+      <div class="reveal">
+        <PaymentCalculator client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Affordability Calculator ============ -->
+  <section class="section calc-page-section alt" id="affordability">
+    <div class="container calc-page-inner">
+      <div class="calc-page-head">
+        <span class="eyebrow">Calculator 2</span>
+        <h2>Affordability Calculator</h2>
+        <p class="lead">
+          Discover how much home you can afford based on your income, debts, and
+          down payment amount.
+        </p>
+      </div>
+      <div class="reveal">
+        <AffordabilityCalculator client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Refinance Calculator ============ -->
+  <section class="section calc-page-section" id="refinance">
+    <div class="container calc-page-inner">
+      <div class="calc-page-head">
+        <span class="eyebrow">Calculator 3</span>
+        <h2>Refinance Calculator</h2>
+        <p class="lead">
+          See if refinancing makes sense by comparing your current loan with
+          potential new loan terms.
+        </p>
+      </div>
+      <div class="reveal">
+        <RefinanceCalculator client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Amortization Calculator ============ -->
+  <section class="section calc-page-section alt" id="amortization">
+    <div class="container calc-page-inner">
+      <div class="calc-page-head">
+        <span class="eyebrow">Calculator 4</span>
+        <h2>Amortization Calculator</h2>
+        <p class="lead">
+          View a detailed breakdown of your loan payments over time, including
+          principal and interest.
+        </p>
+      </div>
+      <div class="reveal">
+        <AmortizationCalculator client:load />
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <CtaBand
+      variant="sage"
+      eyebrow="Get a Real Quote"
+      title="Ready for a personalized estimate?"
+      lead="These calculators are for informational purposes. Contact us for accurate quotes tailored to your situation."
+      primary={{ label: 'Get Pre-Approved', href: '/contact' }}
+      secondary={{ label: "View Today's Rates", href: '/rates' }}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .calc-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .calc-intro-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .calc-intro-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-md);
+    background: rgba(201, 123, 95, 0.14);
+    color: var(--terracotta-deep);
+    margin-bottom: 0.3rem;
+    transition: transform var(--dur) var(--ease-soft);
+  }
+
+  .calc-intro-card:hover .calc-intro-icon {
+    transform: rotate(-5deg) scale(1.05);
+  }
+
+  .calc-intro-card h3 {
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+
+  .calc-intro-card p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: var(--leading-normal);
+  }
+
+  .calc-intro-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--terracotta-deep);
+    font-weight: 540;
+    font-size: 0.88rem;
+    transition: gap var(--dur) var(--ease-soft);
+  }
+
+  .calc-intro-card:hover .calc-intro-cta {
+    gap: 0.7rem;
+  }
+
+  /* ---- Calculator sections ---- */
+  .calc-page-section {
+    scroll-margin-top: 6rem;
+  }
+
+  .calc-page-section.alt {
+    background: var(--cream-warm);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .calc-page-inner {
+    max-width: 980px;
+  }
+
+  .calc-page-head {
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    max-width: 44rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .calc-page-head h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+  }
+
+  @media (max-width: 980px) {
+    .calc-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .calc-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

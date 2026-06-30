@@ -1,0 +1,364 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { rates, rateFactors, ratesLastUpdated } from '../data/rates';
+import { link as toUrl } from '../utils/link';
+
+const rateCards = [
+  { title: 'Lock Your Rate', text: 'Rate locks available for 30, 45, or 60 days to protect you from rate increases during your loan process.', icon: 'lock', cta: { label: 'Learn More', href: '/contact' } },
+  { title: 'APR Explained', text: 'Annual Percentage Rate (APR) reflects the true cost of your loan including interest and fees over the life of the loan.', icon: 'book', cta: { label: 'Get Details', href: '/contact' } },
+  { title: 'Rate Match Guarantee', text: "Found a lower rate elsewhere? We'll match it or beat it. Our commitment to providing you with the best possible terms.", icon: 'shield', cta: { label: 'Contact Us', href: '/contact' } },
+];
+---
+
+<BaseLayout
+  title="Today's Mortgage Rates | FHA, VA & Conventional Loans"
+  description="View our current mortgage rates updated daily. Lock in your rate today and take advantage of competitive financing options for your dream home."
+>
+  <PageHero
+    eyebrow="Updated Daily"
+    title="Today's Mortgage Rates"
+    lead="View our current mortgage rates updated daily. Lock in your rate today and take advantage of competitive financing options for your dream home."
+  >
+    <p class="last-updated">Last Updated: {ratesLastUpdated}</p>
+  </PageHero>
+
+  <!-- ============ Rates table ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="rates-table-wrap reveal">
+        <table class="rates-table">
+          <caption class="sr-only">Current Mortgage Rates</caption>
+          <thead>
+            <tr>
+              <th scope="col">Loan Type</th>
+              <th scope="col">Notes</th>
+              <th scope="col">Interest Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rates.map((r) => (
+                <tr>
+                  <td data-label="Loan Type">
+                    <span class="rate-type">{r.loanType}</span>
+                  </td>
+                  <td data-label="Notes" class="rate-note">{r.note}</td>
+                  <td data-label="Interest Rate"><span class="rate-value">{r.rate}</span></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="rates-disclaimer">
+        Rates may vary based on credit score, down payment, loan amount, and
+        other factors. Contact us for a personalized rate quote.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ Rate feature cards ============ -->
+  <section class="section rate-cards-section">
+    <div class="container">
+      <div class="rate-cards-grid">
+        {
+          rateCards.map((c) => (
+            <article class="card rate-feature-card reveal">
+              <span class="rate-feature-icon"><Icon name={c.icon} size={26} /></span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <a href={toUrl(c.cta.href)} class="rate-feature-link">{c.cta.label} <Icon name="arrow" size={16} /></a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Factors ============ -->
+  <section class="section factors-section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What Affects Your Rate"
+        title="Factors That Affect Your Rate"
+        lead="Understanding what influences your mortgage rate can help you get the best possible terms."
+        align="center"
+      />
+      <div class="factors-grid">
+        {
+          rateFactors.map((f) => (
+            <article class="factor-card reveal">
+              <span class="factor-icon"><Icon name={f.icon} size={24} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <CtaBand
+      variant="terra"
+      eyebrow="Personalized Quote"
+      title="Get Your Personalized Rate Quote"
+      lead="Daily rates are a starting point. Let us find the exact rate and terms you qualify for based on your unique profile."
+      primary={{ label: 'Get Your Quote', href: '/contact' }}
+      secondary={{ label: 'Use Our Calculators', href: '/calculators' }}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .last-updated {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ---- Rates table ---- */
+  .rates-table-wrap {
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .rates-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .rates-table thead {
+    background: var(--sage-deep);
+    color: var(--cream);
+  }
+
+  .rates-table th {
+    text-align: left;
+    padding: 1.1rem 1.5rem;
+    font-weight: 540;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .rates-table th:last-child {
+    text-align: right;
+  }
+
+  .rates-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+  }
+
+  .rates-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .rates-table tbody tr {
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .rates-table tbody tr:hover {
+    background: var(--sand-light);
+  }
+
+  .rate-type {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 440;
+    color: var(--ink);
+  }
+
+  .rate-note {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .rates-table td:last-child {
+    text-align: right;
+  }
+
+  .rate-value {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 440;
+    color: var(--terracotta-deep);
+  }
+
+  .rates-disclaimer {
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+    color: var(--ink-mute);
+    text-align: center;
+  }
+
+  /* ---- Rate feature cards ---- */
+  .rate-cards-section {
+    padding-top: 0;
+  }
+
+  .rate-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .rate-feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .rate-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgba(143, 166, 142, 0.18);
+    color: var(--sage-deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .rate-feature-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .rate-feature-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: var(--leading-normal);
+  }
+
+  .rate-feature-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--terracotta-deep);
+    font-weight: 540;
+    font-size: 0.9rem;
+    transition: gap var(--dur) var(--ease-soft);
+  }
+
+  .rate-feature-card:hover .rate-feature-link {
+    gap: 0.7rem;
+  }
+
+  /* ---- Factors ---- */
+  .factors-section {
+    background: var(--cream-warm);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .factors-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .factor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.5rem;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    transition: transform var(--dur) var(--ease-soft),
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  .factor-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--terracotta);
+    box-shadow: var(--shadow-md);
+  }
+
+  .factor-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgba(201, 123, 95, 0.14);
+    color: var(--terracotta-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .factor-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .factor-card p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: var(--leading-normal);
+  }
+
+  /* ---- Responsive table ---- */
+  @media (max-width: 720px) {
+    .rates-table thead {
+      display: none;
+    }
+    .rates-table,
+    .rates-table tbody,
+    .rates-table tr,
+    .rates-table td {
+      display: block;
+      width: 100%;
+    }
+    .rates-table tr {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .rates-table tr:last-child {
+      border-bottom: none;
+    }
+    .rates-table td {
+      border: none;
+      padding: 0.3rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .rates-table td::before {
+      content: attr(data-label);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 540;
+    }
+    .rates-table td:last-child {
+      text-align: right;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .rate-cards-grid,
+    .factors-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .rate-cards-grid,
+    .factors-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

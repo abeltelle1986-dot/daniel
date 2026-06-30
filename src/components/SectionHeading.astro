@@ -1,0 +1,40 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const { eyebrow, title, lead, align = 'left', class: className = '' } = Astro.props;
+---
+
+<div class:list={['section-heading', `align-${align}`, className]}>
+  {eyebrow && <span class:list={['eyebrow', { centered: align === 'center' }]}>{eyebrow}</span>}
+  <h2 class="heading-title">{title}</h2>
+  {lead && <p class="heading-lead lead">{lead}</p>}
+</div>
+
+<style>
+  .section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 46rem;
+  }
+
+  .align-center {
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .heading-title {
+    margin-top: 0.2rem;
+  }
+
+  .heading-lead {
+    margin-top: 0.1rem;
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+}
+
+const { eyebrow, title, lead, align = 'left' } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="page-hero-bg" aria-hidden="true">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+  </div>
+  <div class:list={['container', 'page-hero-inner', `align-${align}`]}>
+    {eyebrow && <span class:list={['eyebrow', { centered: align === 'center' }]}>{eyebrow}</span>}
+    <h1 class="page-hero-title">{title}</h1>
+    {lead && <p class="page-hero-lead lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding-block: clamp(4rem, 9vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.45;
+  }
+
+  .blob-1 {
+    width: 32rem;
+    height: 32rem;
+    background: var(--sage-soft);
+    top: -8rem;
+    right: -6rem;
+  }
+
+  .blob-2 {
+    width: 26rem;
+    height: 26rem;
+    background: rgba(212, 165, 165, 0.5);
+    bottom: -8rem;
+    left: -4rem;
+  }
+
+  .page-hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 48rem;
+  }
+
+  .align-center {
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .page-hero-title {
+    margin-top: 0.3rem;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 420;
+  }
+
+  .page-hero-lead {
+    margin-top: 0.3rem;
+    max-width: 42rem;
+  }
+
+  .align-center .page-hero-lead {
+    margin-inline: auto;
+  }
+</style>

@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { testimonials } from '../data/testimonials';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Client Testimonials & Reviews | Best Choice Lending Corp"
+  description="Don't just take our word for it. Hear from the families we've helped achieve their homeownership dreams across Florida."
+>
+  <PageHero
+    eyebrow="Client Reviews"
+    title="What Our Clients Say"
+    lead="Don't just take our word for it. Hear from the families we've helped achieve their homeownership dreams across Florida."
+  />
+
+  <!-- ============ Yelp badge ============ -->
+  <section class="section yelp-section">
+    <div class="container">
+      <div class="yelp-badge reveal">
+        <div class="yelp-stars" aria-label="5.0 out of 5 stars">
+          {
+            [1, 2, 3, 4, 5].map(() => (
+              <span class="star"><Icon name="star" size={22} /></span>
+            ))
+          }
+        </div>
+        <span class="yelp-rating">5.0 Rating on Yelp</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Testimonials ============ -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="testimonials-grid">
+        {
+          testimonials.map((t) => (
+            <article class="card testimonial-card reveal">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <p class="testimonial-quote">{t.quote}</p>
+              <div class="testimonial-meta">
+                <div class="testimonial-stars">
+                  {[1, 2, 3, 4, 5].map(() => (
+                    <span class="star-sm"><Icon name="star" size={14} /></span>
+                  ))}
+                </div>
+                <div class="testimonial-source">
+                  <strong>{t.source}</strong>
+                  <span>{t.platform}</span>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Yelp CTA ============ -->
+  <section class="section yelp-cta-section">
+    <div class="container">
+      <div class="yelp-cta card reveal">
+        <div class="yelp-cta-text">
+          <h2>Read More Reviews on Yelp</h2>
+          <p>
+            See what other clients are saying about their experience with Best
+            Choice Lending Corp. Check out our full collection of reviews!
+          </p>
+        </div>
+        <a href={site.yelp} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+          View Our Yelp Page <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <CtaBand
+      variant="sage"
+      eyebrow="Join Them"
+      title="Ready to Experience Our 5-Star Service?"
+      lead="Join the many satisfied clients who trusted us with their home financing. Let's make your homeownership dreams a reality."
+      primary={{ label: 'Contact Us Today', href: '/contact' }}
+      secondary={{ label: 'Try Our Calculators', href: '/calculators' }}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .yelp-section {
+    padding-bottom: 0;
+  }
+
+  .yelp-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .yelp-stars {
+    display: flex;
+    gap: 0.2rem;
+    color: var(--terracotta);
+  }
+
+  .yelp-rating {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 440;
+    color: var(--ink);
+  }
+
+  /* ---- Testimonials ---- */
+  .testimonials-section {
+    padding-top: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .testimonial-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .quote-mark {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    line-height: 0.6;
+    color: var(--terracotta);
+    opacity: 0.3;
+    height: 1.5rem;
+  }
+
+  .testimonial-quote {
+    font-size: 1.05rem;
+    line-height: var(--leading-loose);
+    color: var(--ink);
+    font-weight: 360;
+  }
+
+  .testimonial-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 0.1rem;
+    color: var(--terracotta);
+  }
+
+  .testimonial-source {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .testimonial-source strong {
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+
+  .testimonial-source span {
+    color: var(--ink-mute);
+    font-size: 0.82rem;
+  }
+
+  /* ---- Yelp CTA ---- */
+  .yelp-cta-section {
+    padding-top: 0;
+  }
+
+  .yelp-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    background: linear-gradient(165deg, var(--cream) 0%, var(--sand-light) 100%);
+  }
+
+  .yelp-cta-text h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .yelp-cta-text p {
+    color: var(--ink-soft);
+    max-width: 48ch;
+  }
+
+  @media (max-width: 980px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      max-width: 42rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .yelp-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .yelp-cta .btn {
+      width: 100%;
+    }
+  }
+</style>

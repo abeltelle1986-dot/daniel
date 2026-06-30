@@ -1,0 +1,872 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import FAQAccordion from '../components/FAQAccordion.tsx';
+import { neighborhoods, miamiFaq, fhaLimits } from '../data/miami';
+import { site } from '../data/site';
+import { link as toUrl } from '../utils/link';
+
+const processImg = 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1100&q=80';
+
+const whyMiami = [
+  { title: 'Year-Round Growing Market', text: "Miami's real estate market continues to show strong growth, making it an excellent investment for first-time buyers looking to build equity." },
+  { title: 'Diverse Neighborhoods', text: 'From luxury high-rises in Brickell to single-family homes in Coral Gables, Miami offers options for every lifestyle and budget.' },
+  { title: 'Rental Income Potential', text: 'Strong rental market means you can offset mortgage costs if needed, with many properties generating positive cash flow.' },
+];
+
+const fhaFeatures = [
+  { title: '3.5% Down Payment', text: 'Lower down payment than conventional loans' },
+  { title: 'Flexible Credit Requirements', text: 'Credit scores as low as 580 may qualify' },
+  { title: 'Competitive Interest Rates', text: 'Often lower than conventional loan rates' },
+];
+
+const fhaQuickFacts = [
+  { label: 'Minimum Down Payment', value: '3.5%' },
+  { label: 'Credit Score Minimum', value: '580' },
+  { label: 'Mortgage Insurance', value: 'Required (MIP)' },
+  { label: 'Property Types', value: 'Primary Residence' },
+];
+
+const assistancePrograms = [
+  {
+    name: 'Florida HFA Programs',
+    text: 'Florida Housing Finance Authority offers several programs including the Florida HFA Preferred and Florida HFA Conventional loans with down payment assistance.',
+    bullets: [
+      'Up to $10,000 in assistance',
+      'Low or no interest second mortgage',
+      'Can be combined with FHA loans',
+    ],
+  },
+  {
+    name: 'SHIP Program',
+    text: 'State Housing Initiatives Partnership (SHIP) provides funds to local governments for affordable housing. Miami-Dade County participates in this program.',
+    bullets: [
+      'Up to $40,000 in assistance',
+      'For income-qualified buyers',
+      'Grants and forgivable loans available',
+    ],
+  },
+];
+
+const processSteps = [
+  { title: 'Pre-Approval', text: 'Get pre-approved to know your budget. We can do this in 24 hours with the right documents.' },
+  { title: 'Home Search', text: 'Work with your realtor to find the right property in your target Miami neighborhood.' },
+  { title: 'Loan Application', text: 'Submit your formal loan application with your accepted offer. We guide you through every step.' },
+  { title: 'Closing', text: 'Final approval and closing. We work to close in 30 days or less on most loans.' },
+];
+
+const documents = [
+  'Government-issued ID',
+  'Tax returns (2 years)',
+  'W-2s and pay stubs',
+  'Bank statements (2 months)',
+  'Rental/lease agreements',
+];
+---
+
+<BaseLayout
+  title="Miami First-Time Homebuyer Guide 2026 | FHA Loans & Down Payment Assistance"
+  description="Everything you need to know about buying your first home in Miami, FL. From FHA loans to down payment assistance, we've got you covered. Hablamos Español."
+>
+  <PageHero
+    eyebrow="Free Guide 2026"
+    title="Miami First-Time Homebuyer Guide"
+    lead="Everything you need to know about buying your first home in Miami, FL. From FHA loans to down payment assistance, we've got you covered. Hablamos Español."
+  >
+    <div class="hero-guide-extra">
+      <div class="guide-cta-row">
+        <a href="#guide-content" class="btn btn-primary">Read the Guide</a>
+        <a href={toUrl('/contact')} class="btn btn-secondary">Get Free Consultation</a>
+      </div>
+      <p class="area-served">Serving Miami, Coral Gables, Brickell, Wynwood &amp; All of South Florida</p>
+    </div>
+  </PageHero>
+
+  <!-- ============ WHY MIAMI ============ -->
+  <section class="section" id="guide-content">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Why Miami"
+        title="Why Miami is a Great Place to Buy Your First Home"
+        lead="Miami offers unique opportunities for first-time homebuyers with its diverse neighborhoods, year-round sunshine, and strong rental market. Our guide helps you navigate the Miami real estate market with confidence."
+      />
+      <div class="why-miami-grid">
+        {
+          whyMiami.map((item) => (
+            <article class="card why-miami-card reveal">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 1: FHA LOANS ============ -->
+  <section class="section guide-step">
+    <div class="container">
+      <div class="step-marker">
+        <span class="step-num-big">1</span>
+        <span class="step-line"></span>
+      </div>
+      <div class="step-layout">
+        <div class="step-intro">
+          <SectionHeading eyebrow="Step 1" title="Understanding FHA Loans in Miami" />
+          <p class="lead">
+            FHA loans are one of the most popular options for first-time
+            homebuyers in Miami. Backed by the Federal Housing Administration,
+            these loans offer lower down payment requirements and more flexible
+            credit qualifications.
+          </p>
+          <div class="fha-features">
+            {
+              fhaFeatures.map((f) => (
+                <div class="fha-feature">
+                  <span class="fha-feature-icon"><Icon name="check" size={18} /></span>
+                  <div>
+                    <strong>{f.title}</strong>
+                    <span>{f.text}</span>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <a href={toUrl('/rates')} class="btn btn-secondary">View Current FHA Rates</a>
+        </div>
+
+        <aside class="fha-facts card">
+          <h3 class="fha-facts-title">FHA Loan Quick Facts</h3>
+          <dl class="fha-facts-list">
+            {
+              fhaQuickFacts.map((f) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="fha-limits">
+            <h4 class="fha-limits-title">FHA Loan Limits (Miami-Dade)</h4>
+            <table class="limits-table">
+              <tbody>
+                {
+                  fhaLimits.map((l) => (
+                    <tr>
+                      <td>{l.type}</td>
+                      <td>{l.amount}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2: DOWN PAYMENT ASSISTANCE ============ -->
+  <section class="section guide-step alt">
+    <div class="container">
+      <div class="step-marker">
+        <span class="step-num-big">2</span>
+        <span class="step-line"></span>
+      </div>
+      <SectionHeading
+        eyebrow="Step 2"
+        title="Down Payment Assistance Programs"
+        lead="Florida offers several down payment assistance programs that can help first-time buyers cover closing costs and down payments. These programs can make homeownership more accessible than ever."
+      />
+      <div class="assistance-grid">
+        {
+          assistancePrograms.map((p) => (
+            <article class="card assistance-card reveal">
+              <h3>{p.name}</h3>
+              <p class="assistance-text">{p.text}</p>
+              <ul class="list-organic">
+                {p.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <div class="assistance-cta">
+        <a href={toUrl('/contact')} class="btn btn-primary">Find Out What You Qualify For</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3: NEIGHBORHOODS ============ -->
+  <section class="section guide-step">
+    <div class="container">
+      <div class="step-marker">
+        <span class="step-num-big">3</span>
+        <span class="step-line"></span>
+      </div>
+      <SectionHeading
+        eyebrow="Step 3"
+        title="Best Miami Neighborhoods for First-Time Buyers"
+        lead="Miami offers diverse neighborhoods with different price points and lifestyles. Here are the top areas where first-time homebuyers are finding success."
+      />
+      <div class="neighborhood-grid">
+        {
+          neighborhoods.map((n) => (
+            <article class="neighborhood-card reveal">
+              <span class="neighborhood-marker"><Icon name="pin" size={18} /></span>
+              <h3>{n.name}</h3>
+              <p>{n.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4: PROCESS ============ -->
+  <section class="section guide-step alt">
+    <div class="container">
+      <div class="step-marker">
+        <span class="step-num-big">4</span>
+        <span class="step-line"></span>
+      </div>
+      <div class="process-layout">
+        <div class="process-content">
+          <SectionHeading eyebrow="Step 4" title="The Miami Mortgage Process" />
+          <p class="lead">
+            Understanding the mortgage process helps you prepare and move quickly
+            when you find your dream home. Here&apos;s what to expect.
+          </p>
+          <ol class="process-steps">
+            {
+              processSteps.map((s, i) => (
+                <li class="process-step">
+                  <span class="process-num">{i + 1}</span>
+                  <div>
+                    <h4>{s.title}</h4>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="documents card">
+            <h3 class="documents-title">Documents You&apos;ll Need</h3>
+            <ul class="documents-list">
+              {
+                documents.map((d) => (
+                  <li><span class="doc-check"><Icon name="check" size={16} /></span>{d}</li>
+                ))
+              }
+            </ul>
+            <div class="documents-note">
+              <span class="note-icon"><Icon name="globe" size={20} /></span>
+              <p>
+                <strong>We Make It Easy.</strong> Our team at Best Choice Lending
+                Corp speaks English and Spanish to serve Miami&apos;s diverse
+                community. We streamlined the process to get you to closing
+                faster.
+              </p>
+            </div>
+            <a href={toUrl('/contact')} class="btn btn-primary">Start Pre-Approval Today</a>
+          </div>
+        </div>
+        <div class="process-media reveal">
+          <img src={processImg} alt="The home buying process" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq-section">
+    <div class="container faq-inner">
+      <SectionHeading
+        eyebrow="FAQ"
+        title="Frequently Asked Questions"
+        lead="Common questions from Miami first-time homebuyers"
+      />
+      <FAQAccordion client:visible items={miamiFaq} />
+    </div>
+  </section>
+
+  <!-- ============ CTA + CONTACT ============ -->
+  <section class="section guide-final">
+    <div class="container">
+      <div class="guide-final-card">
+        <span class="eyebrow centered">Ready to Begin?</span>
+        <h2>Ready to Buy Your First Home in Miami?</h2>
+        <p class="lead">
+          Let Best Choice Lending Corp help you navigate the Miami real estate
+          market. We&apos;re bilingual, fast, and dedicated to helping
+          first-time buyers achieve their dream of homeownership. Get
+          pre-approved today!
+        </p>
+        <div class="guide-final-actions">
+          <a href={toUrl('/contact')} class="btn btn-primary btn-lg">Get Pre-Approved Now</a>
+          <a href={toUrl('/rates')} class="btn btn-ghost btn-lg">View Today&apos;s Rates</a>
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            <Icon name="message" size={18} /> Text Us on WhatsApp
+          </a>
+        </div>
+
+        <div class="guide-contact-grid">
+          <div class="guide-contact">
+            <span class="gc-label">Phone</span>
+            <span class="gc-value">{site.phonePrimary}</span>
+          </div>
+          <div class="guide-contact">
+            <span class="gc-label">Email</span>
+            <span class="gc-value">{site.emailPrimary}</span>
+          </div>
+          <div class="guide-contact">
+            <span class="gc-label">Address</span>
+            <span class="gc-value">{site.addressLines[0]}</span>
+          </div>
+          <div class="guide-contact">
+            <span class="gc-label">Languages</span>
+            <span class="gc-value">English &amp; Spanish</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-guide-extra {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .guide-cta-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .area-served {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ---- Step markers ---- */
+  .guide-step {
+    position: relative;
+  }
+
+  .guide-step.alt {
+    background: var(--cream-warm);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .step-marker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .step-num-big {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: var(--cream);
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 440;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(201, 123, 95, 0.3);
+  }
+
+  .step-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--line), transparent);
+  }
+
+  /* ---- Why Miami ---- */
+  .why-miami-grid {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .why-miami-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-miami-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: var(--leading-normal);
+  }
+
+  /* ---- Step 1 layout ---- */
+  .step-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: clamp(2rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .fha-features {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .fha-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .fha-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+
+  .fha-feature strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .fha-feature span {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .step-intro .btn {
+    margin-top: 1.5rem;
+  }
+
+  /* ---- FHA facts aside ---- */
+  .fha-facts {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .fha-facts-title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .fha-facts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .fha-facts-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .fha-facts-list dt {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .fha-facts-list dd {
+    font-weight: 540;
+    color: var(--ink);
+    font-size: 0.92rem;
+    text-align: right;
+  }
+
+  .fha-limits {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .fha-limits-title {
+    font-size: 0.95rem;
+    margin-bottom: 0.65rem;
+    color: var(--ink-soft);
+    font-weight: 540;
+  }
+
+  .limits-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .limits-table td {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.92rem;
+  }
+
+  .limits-table td:last-child {
+    text-align: right;
+    font-weight: 540;
+    color: var(--terracotta-deep);
+  }
+
+  /* ---- Assistance ---- */
+  .assistance-grid {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .assistance-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .assistance-text {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: var(--leading-normal);
+  }
+
+  .assistance-cta {
+    text-align: center;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  /* ---- Neighborhoods ---- */
+  .neighborhood-grid {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2vw, 1.25rem);
+  }
+
+  .neighborhood-card {
+    padding: 1.5rem;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    transition: transform var(--dur) var(--ease-soft),
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  .neighborhood-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--sage);
+    box-shadow: var(--shadow-md);
+  }
+
+  .neighborhood-marker {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: rgba(201, 123, 95, 0.14);
+    color: var(--terracotta-deep);
+    margin-bottom: 0.6rem;
+  }
+
+  .neighborhood-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .neighborhood-card p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: var(--leading-normal);
+  }
+
+  /* ---- Process ---- */
+  .process-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .process-steps {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    counter-reset: step;
+  }
+
+  .process-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .process-num {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--sand-light);
+    border: 1.5px solid var(--terracotta);
+    color: var(--terracotta-deep);
+    font-weight: 580;
+    flex-shrink: 0;
+  }
+
+  .process-step h4 {
+    font-family: var(--font-sans);
+    font-weight: 540;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+
+  .process-step p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  /* ---- Documents ---- */
+  .documents {
+    margin-top: 1.75rem;
+  }
+
+  .documents-title {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .documents-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1rem;
+  }
+
+  .documents-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .doc-check {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+
+  .documents-note {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    background: var(--sand-light);
+    border-radius: var(--radius-md);
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .note-icon {
+    color: var(--sage-deep);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .documents-note p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: var(--leading-normal);
+  }
+
+  .documents .btn {
+    margin-top: 1.25rem;
+  }
+
+  .process-media {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 6rem;
+  }
+
+  .process-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.9) sepia(0.06);
+  }
+
+  /* ---- FAQ ---- */
+  .faq-section {
+    background: var(--cream);
+  }
+
+  .faq-inner {
+    max-width: 60rem;
+  }
+
+  /* ---- Final CTA ---- */
+  .guide-final-card {
+    background: linear-gradient(165deg, var(--sage) 0%, var(--sage-deep) 100%);
+    color: var(--cream);
+    border-radius: var(--radius-xl);
+    padding: clamp(2.5rem, 6vw, 4rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .guide-final-card .eyebrow {
+    color: var(--rose);
+  }
+
+  .guide-final-card .eyebrow::before,
+  .guide-final-card .eyebrow::after {
+    background: var(--rose);
+  }
+
+  .guide-final-card h2 {
+    color: var(--cream);
+    max-width: 30ch;
+  }
+
+  .guide-final-card .lead {
+    color: rgba(250, 246, 238, 0.92);
+    max-width: 48ch;
+  }
+
+  .guide-final-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .guide-final-actions .btn-primary {
+    background: var(--cream);
+    color: var(--terracotta-deep);
+  }
+
+  .guide-final-actions .btn-primary:hover {
+    background: var(--sand-light);
+  }
+
+  .guide-final-actions .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border-color: rgba(250, 246, 238, 0.5);
+  }
+
+  .guide-final-actions .btn-ghost:hover {
+    background: rgba(250, 246, 238, 0.12);
+    border-color: var(--cream);
+  }
+
+  .guide-final-actions .btn-secondary {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--cream);
+  }
+
+  .guide-contact-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    width: 100%;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(250, 246, 238, 0.25);
+  }
+
+  .guide-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-align: left;
+  }
+
+  .gc-label {
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(250, 246, 238, 0.7);
+  }
+
+  .gc-value {
+    color: var(--cream);
+    font-size: 0.98rem;
+    font-weight: 480;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 980px) {
+    .why-miami-grid,
+    .neighborhood-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .step-layout,
+    .process-layout,
+    .assistance-grid {
+      grid-template-columns: 1fr;
+    }
+    .fha-facts,
+    .process-media {
+      position: static;
+    }
+    .guide-contact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .why-miami-grid,
+    .neighborhood-grid {
+      grid-template-columns: 1fr;
+    }
+    .documents-list {
+      grid-template-columns: 1fr;
+    }
+    .guide-final-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .guide-final-actions .btn {
+      width: 100%;
+    }
+    .guide-contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

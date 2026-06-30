@@ -1,0 +1,375 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { link as toUrl } from '../utils/link';
+
+const storyImg = 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80';
+
+const storyBadges = [
+  { icon: 'shield', label: 'Licensed', text: 'Fully licensed across Florida' },
+  { icon: 'team', label: 'Expert Team', text: 'Experienced loan officers dedicated to your success' },
+  { icon: 'globe', label: 'Bilingual', text: 'English & Spanish services available' },
+];
+
+const values = [
+  { icon: 'heart', title: 'Integrity First', text: 'We believe in complete transparency and honesty. No hidden fees, no surprises—just straightforward guidance you can trust.' },
+  { icon: 'team', title: 'Client-Centered', text: 'Your dreams and goals are our priority. We tailor every solution to meet your unique needs and circumstances.' },
+  { icon: 'sparkle', title: 'Innovation', text: 'We leverage the latest technology and industry best practices to streamline your mortgage experience.' },
+  { icon: 'book', title: 'Education', text: 'We empower you with knowledge, explaining every step of the process so you can make informed decisions.' },
+  { icon: 'bolt', title: 'Efficiency', text: 'We respect your time. Our streamlined processes ensure quick approvals without sacrificing quality.' },
+  { icon: 'lock', title: 'Security', text: 'Your financial information is protected with bank-level security and strict confidentiality protocols.' },
+];
+
+const difference = [
+  { figure: '$50M+', label: 'Loans Funded', sub: 'Helping families achieve their dreams' },
+  { figure: '150+', label: 'Happy Clients', sub: 'Satisfied homeowners across Florida' },
+  { figure: '95%', label: 'Approval Rate', sub: 'Excellent success rate' },
+  { figure: '24hr', label: 'Quick Response', sub: 'Fast pre-approval decisions' },
+];
+---
+
+<BaseLayout
+  title="About Best Choice Lending Corp - Our Story & Team"
+  description="At Best Choice Lending Corp, we've been helping families across Florida achieve their dreams of homeownership with personalized, transparent service."
+>
+  <PageHero
+    eyebrow="About Our Company"
+    title="Your Trusted Partner in Home Financing"
+    lead="At Best Choice Lending Corp, we've been helping families across Florida achieve their dreams of homeownership since our founding. With decades of combined experience and a commitment to personalized service, we make the mortgage process simple, transparent, and stress-free."
+  />
+
+  <!-- ============ STORY + BADGE ============ -->
+  <section class="section">
+    <div class="container story-inner">
+      <div class="story-media reveal">
+        <img src={storyImg} alt="The Best Choice Lending Corp team" loading="lazy" />
+        <div class="story-year">
+          <span class="year-num">2025</span>
+          <span class="year-text">Proudly Serving Florida</span>
+        </div>
+      </div>
+      <div class="story-content">
+        <SectionHeading eyebrow="Our Story" title="Building Dreams, One Home at a Time" />
+        <div class="story-prose">
+          <p>
+            Founded in 2025 with a vision to revolutionize the mortgage lending
+            experience in Florida, Best Choice Lending Corp brings together a
+            team of seasoned mortgage professionals dedicated to making
+            homeownership accessible and affordable.
+          </p>
+          <p>
+            Our journey began with a simple belief: that every family deserves
+            access to honest, transparent, and personalized mortgage solutions.
+            Since opening our doors, we&apos;ve been committed to helping Florida
+            families secure financing for their dream homes, from first-time
+            buyers to seasoned investors.
+          </p>
+          <p>
+            What sets us apart is our unwavering commitment to our clients. We
+            don&apos;t just process loans—we build relationships. Our team takes
+            the time to understand your unique financial situation, goals, and
+            dreams, crafting customized mortgage solutions that work for you.
+          </p>
+        </div>
+        <ul class="story-badges">
+          {
+            storyBadges.map((b) => (
+              <li class="story-badge">
+                <span class="badge-icon"><Icon name={b.icon} size={22} /></span>
+                <div>
+                  <strong>{b.label}</strong>
+                  <span>{b.text}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALUES ============ -->
+  <section class="section values-section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Our Values"
+        title="What Drives Us Every Day"
+        lead="Our core values guide every decision we make and every interaction we have with our clients."
+        align="center"
+      />
+      <div class="values-grid">
+        {
+          values.map((v) => (
+            <article class="card value-card reveal">
+              <span class="value-icon"><Icon name={v.icon} size={24} /></span>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIFFERENCE STATS ============ -->
+  <section class="section difference-section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Why Choose Us"
+        title="The Best Choice Difference"
+        lead="We go above and beyond to ensure your mortgage experience is seamless from start to finish."
+        align="center"
+      />
+      <div class="difference-grid">
+        {
+          difference.map((d) => (
+            <div class="difference-stat reveal">
+              <span class="diff-figure">{d.figure}</span>
+              <span class="diff-label">{d.label}</span>
+              <span class="diff-sub">{d.sub}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="difference-cta">
+        <a href={toUrl('/contact')} class="btn btn-primary btn-lg">Get Started Today</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <CtaBand
+      variant="sage"
+      eyebrow="Let's Talk"
+      title="Ready to work with a team that puts you first?"
+      lead="Join the families across Florida who trusted us with their home financing journey."
+      primary={{ label: 'Contact Us Today', href: '/contact' }}
+      secondary={{ label: 'View Our Services', href: '/services' }}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .story-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .story-media {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .story-media img {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    filter: saturate(0.88) sepia(0.08);
+  }
+
+  .story-year {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem 1.3rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+
+  .year-num {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 440;
+    color: var(--terracotta-deep);
+    line-height: 1;
+  }
+
+  .year-text {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 0.25rem;
+  }
+
+  .story-prose {
+    margin-top: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .story-prose p {
+    color: var(--ink-soft);
+    line-height: var(--leading-loose);
+  }
+
+  .story-badges {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .story-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-md);
+  }
+
+  .badge-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: rgba(201, 123, 95, 0.14);
+    color: var(--terracotta-deep);
+    flex-shrink: 0;
+  }
+
+  .story-badge strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .story-badge span {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  /* ---- Values ---- */
+  .values-section {
+    background: var(--cream-warm);
+    border-block: 1px solid var(--line-soft);
+  }
+
+  .values-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .value-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgba(143, 166, 142, 0.18);
+    color: var(--sage-deep);
+    margin-bottom: 0.3rem;
+    transition: transform var(--dur) var(--ease-soft);
+  }
+
+  .value-card:hover .value-icon {
+    transform: scale(1.08) rotate(-4deg);
+    background: rgba(201, 123, 95, 0.16);
+    color: var(--terracotta-deep);
+  }
+
+  .value-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .value-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: var(--leading-normal);
+  }
+
+  /* ---- Difference stats ---- */
+  .difference-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .difference-stat {
+    text-align: center;
+    padding: clamp(1.5rem, 3vw, 2.25rem) 1rem;
+    background: var(--cream);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: transform var(--dur) var(--ease-soft),
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  .difference-stat:hover {
+    transform: translateY(-4px);
+    border-color: var(--terracotta);
+    box-shadow: var(--shadow-md);
+  }
+
+  .diff-figure {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 420;
+    color: var(--terracotta-deep);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .diff-label {
+    font-weight: 540;
+    color: var(--ink);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .diff-sub {
+    font-size: 0.85rem;
+    color: var(--ink-mute);
+  }
+
+  .difference-cta {
+    text-align: center;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (max-width: 980px) {
+    .story-inner {
+      grid-template-columns: 1fr;
+    }
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .difference-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
